@@ -1059,31 +1059,52 @@ body {
 }
 
 /* ==================== RESPONSIVE DESIGN (MOBILE & TABLET) ==================== */
-@media (max-width: 768px) {
+@media (max-width: 768px), (hover: none) and (pointer: coarse) and (max-width: 960px) {
   :root {
-    --dialogue-height: 175px;
+    --dialogue-height: 165px;
+  }
+
+  .title-top-bar {
+    top: 8px;
+    right: 10px;
+    gap: 5px;
   }
 
   .game-hud {
-    padding: 8px 10px;
+    padding: 6px 8px;
+    gap: 5px;
   }
 
   .scene-tag {
-    font-size: 0.76rem;
-    padding: 4px 10px;
+    font-size: 0.68rem;
+    padding: 3px 8px;
+  }
+
+  .hud-right {
+    gap: 4px;
   }
 
   .hud-btn {
-    font-size: 0.76rem;
-    padding: 5px 9px;
+    font-size: 0.68rem;
+    padding: 4px 7px;
+  }
+
+  .volume-control {
+    padding: 2px 6px 2px 4px;
+    gap: 3px;
+  }
+
+  .hud-btn.icon-btn {
+    font-size: 0.78rem;
+    padding: 1px 3px;
   }
 
   .volume-slider {
-    width: 54px;
+    width: 38px;
   }
 
   .character-stage {
-    top: 84px;
+    top: 76px;
     gap: 4px;
     padding: 0 6px;
   }
@@ -1093,37 +1114,58 @@ body {
   }
 
   .char-standee:only-child {
-    max-width: 70%;
+    max-width: 68%;
   }
 
   .char-standee:nth-last-child(2):first-child,
   .char-standee:nth-last-child(2):first-child ~ .char-standee {
-    max-width: 46%;
+    max-width: 45%;
   }
 
   .dialogue-box {
     margin: 0 10px 10px;
-    padding: 22px 14px 14px;
+    padding: 20px 14px 12px;
   }
 
   .speaker-badge {
-    left: 16px;
+    left: 14px;
+    font-size: 0.82rem;
+    padding: 3px 12px;
+  }
+
+  .choice-overlay {
+    padding: 10px 12px;
+  }
+
+  .choice-prompt {
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+  }
+
+  .choice-list {
+    gap: 7px;
+    max-width: 520px;
+  }
+
+  .choice-btn {
+    padding: 10px 14px;
     font-size: 0.86rem;
-    padding: 4px 14px;
+    border-radius: 12px;
+    line-height: 1.38;
   }
 
   .cover-char-card {
-    width: 72px;
+    width: 68px;
   }
 
   .cover-avatar {
-    width: 64px;
-    height: 64px;
+    width: 58px;
+    height: 58px;
   }
 
   .ending-photo {
-    width: min(280px, 80vw);
-    max-height: 280px;
+    width: min(260px, 78vw);
+    max-height: 260px;
   }
 }
 
@@ -1139,108 +1181,120 @@ body {
 /* Mobile Landscape Fullscreen Layout */
 @media (max-height: 560px) and (orientation: landscape) {
   :root {
-    --dialogue-height: 122px;
+    --dialogue-height: 112px;
   }
 
   .title-top-bar {
-    top: 8px;
-    right: max(12px, env(safe-area-inset-right));
+    top: 6px;
+    right: max(10px, env(safe-area-inset-right));
+    gap: 4px;
   }
 
   #title-screen {
-    padding: 46px max(16px, env(safe-area-inset-right)) 12px max(16px, env(safe-area-inset-left));
+    padding: 40px max(14px, env(safe-area-inset-right)) 10px max(14px, env(safe-area-inset-left));
   }
 
   .title-container {
-    padding: 14px 18px;
-    max-width: 720px;
+    padding: 12px 16px;
+    max-width: 680px;
   }
 
   .game-title {
-    font-size: 1.55rem;
-    margin-bottom: 10px;
+    font-size: 1.45rem;
+    margin-bottom: 8px;
   }
 
   .cover-characters {
-    gap: 10px;
-    margin-bottom: 12px;
+    gap: 8px;
+    margin-bottom: 10px;
   }
 
   .cover-char-card {
-    width: 62px;
+    width: 58px;
   }
 
   .cover-avatar {
-    width: 52px;
-    height: 52px;
+    width: 48px;
+    height: 48px;
   }
 
   .name-setup-box {
-    padding: 8px 12px;
-    margin-bottom: 12px;
+    padding: 7px 10px;
+    margin-bottom: 10px;
   }
 
   .game-hud {
-    padding: 6px max(12px, env(safe-area-inset-right)) 6px max(12px, env(safe-area-inset-left));
+    padding: 4px max(10px, env(safe-area-inset-right)) 4px max(10px, env(safe-area-inset-left));
+    gap: 4px;
   }
 
   .scene-tag {
-    font-size: 0.74rem;
-    padding: 4px 10px;
+    font-size: 0.66rem;
+    padding: 3px 8px;
+  }
+
+  .hud-right {
+    gap: 3px;
   }
 
   .hud-btn {
-    font-size: 0.74rem;
-    padding: 4px 8px;
+    font-size: 0.66rem;
+    padding: 3px 6px;
+  }
+
+  .volume-control {
+    padding: 2px 5px 2px 3px;
+    gap: 2px;
   }
 
   .volume-slider {
-    width: 48px;
+    width: 34px;
   }
 
   .character-stage {
-    top: 40px;
+    top: 36px;
     bottom: calc(var(--dialogue-height) - 8px);
     padding: 0 max(16px, env(safe-area-inset-left));
   }
 
   .dialogue-box {
-    margin: 0 max(14px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
-    padding: 20px 18px 10px;
-    border-radius: 18px;
+    margin: 0 max(12px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    padding: 18px 16px 8px;
+    border-radius: 16px;
   }
 
   .speaker-badge {
-    top: -14px;
-    left: 18px;
-    font-size: 0.84rem;
-    padding: 3px 14px;
+    top: -13px;
+    left: 16px;
+    font-size: 0.8rem;
+    padding: 2px 12px;
   }
 
   .dialogue-text {
-    font-size: 0.96rem;
-    line-height: 1.5;
+    font-size: 0.9rem;
+    line-height: 1.45;
   }
 
   .choice-overlay {
-    padding: 10px 24px;
-    justify-content: flex-start;
+    padding: 6px 18px;
+    justify-content: center;
   }
 
   .choice-prompt {
-    font-size: 0.98rem;
-    margin-bottom: 8px;
+    font-size: 0.84rem;
+    margin-bottom: 6px;
   }
 
   .choice-list {
-    gap: 8px;
-    max-width: 640px;
+    gap: 5px;
+    max-width: 460px;
   }
 
   .choice-btn {
-    padding: 10px 16px;
-    font-size: 0.92rem;
-    border-radius: 12px;
+    padding: 7px 12px;
+    font-size: 0.8rem;
+    border-radius: 10px;
+    line-height: 1.32;
   }
 
   .minigame-container {
@@ -1249,19 +1303,19 @@ body {
   }
 
   .minigame-arena {
-    max-width: 240px;
+    max-width: 230px;
   }
 
   .ending-container {
-    padding: 14px 18px;
+    padding: 12px 16px;
   }
 
   .ending-photo {
-    width: 190px;
-    max-height: 150px;
+    width: 180px;
+    max-height: 140px;
   }
 
   .ending-photo img {
-    max-height: 150px;
+    max-height: 140px;
   }
 }
