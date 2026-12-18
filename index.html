@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>轉學攻略竟然!!!???</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Hidden video element for playing MP4 background music reliably -->
+  <video id="bgm-player" loop playsinline style="display: none;"></video>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Global Top-Right Controls on Title Screen -->
+  <div id="title-top-bar" class="title-top-bar">
+    <div class="volume-control">
+      <button id="btn-bgm-toggle-title" class="hud-btn icon-btn" title="靜音/開啟聲音">🔊</button>
+      <input type="range" id="bgm-volume-title" class="volume-slider" min="0" max="100" value="55" aria-label="音量調整" />
+    </div>
+    <button id="btn-open-gallery-title" class="hud-btn">🏆 結局圖鑑</button>
+  </div>
+
+  <!-- ==================== 1. TITLE SCREEN ==================== -->
+  <section id="title-screen" class="screen active">
+    <div class="title-bg-image"></div>
+    <div class="title-bg-overlay"></div>
+
+    <div class="title-container">
+      <div class="title-badge">私立楠桃高中・青春戀愛冒險</div>
+      <h1 class="game-title">轉學攻略竟然<span>!!!???</span></h1>
+
+      <!-- Character Preview Row (No personalities shown; KunKun hidden as 隱藏角色 with ?) -->
+      <div class="cover-characters">
+        <div class="cover-char-card">
+          <div class="cover-avatar">
+            <img src="cutouts/崴崴(預設.png" alt="崴崴" />
+          </div>
+          <span class="cover-char-name">崴崴</span>
+        </div>
+        <div class="cover-char-card">
+          <div class="cover-avatar">
+            <img src="cutouts/孟孟(預設.png" alt="孟孟" />
+          </div>
+          <span class="cover-char-name">孟孟</span>
+        </div>
+        <div class="cover-char-card">
+          <div class="cover-avatar">
+            <img src="cutouts/瑋瑋(預設.png" alt="瑋瑋" />
+          </div>
+          <span class="cover-char-name">瑋瑋</span>
+        </div>
+        <div class="cover-char-card">
+          <div class="cover-avatar">
+            <img src="cutouts/哲哲(預設.png" alt="哲哲" />
+          </div>
+          <span class="cover-char-name">哲哲</span>
+        </div>
+        <div class="cover-char-card mystery-card">
+          <div class="cover-avatar mystery-avatar">
+            <span class="question-mark">?</span>
+          </div>
+          <span class="cover-char-name">隱藏角色</span>
+        </div>
+      </div>
+
+      <!-- Player Name Input -->
+      <div class="name-setup-box">
+        <label for="player-name-input">請輸入你的名字（將代替主角「A男」）：</label>
+        <div class="name-input-row">
+          <input
+            type="text"
+            id="player-name-input"
+            maxlength="12"
+            placeholder="例如：阿明"
+            autocomplete="off"
+          />
+        </div>
+      </div>
+
+      <div class="title-actions">
+        <button id="btn-start-game" class="btn-primary">開始轉學生活</button>
+        <button id="btn-open-load-title" class="btn-secondary">讀取存檔</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. GAME SCREEN ==================== -->
+  <section id="game-screen" class="screen">
+    <!-- Scene Background -->
+    <div id="scene-bg" class="scene-bg bg-garden"></div>
+    <div class="scene-vignette"></div>
+
+    <!-- Top HUD -->
+    <header class="game-hud">
+      <div class="hud-left">
+        <span id="hud-scene-title" class="scene-tag">第一幕・溫室花園（早晨）</span>
+      </div>
+      <div class="hud-right">
+        <div class="volume-control">
+          <button id="btn-bgm-toggle" class="hud-btn icon-btn" title="靜音/開啟聲音">🔊</button>
+          <input type="range" id="bgm-volume" class="volume-slider" min="0" max="100" value="55" aria-label="音量調整" />
+        </div>
+        <button id="btn-history-menu" class="hud-btn">📜 歷史</button>
+        <button id="btn-autoplay-toggle" class="hud-btn">▶ 自動</button>
+        <button id="btn-fastforward-toggle" class="hud-btn">⏩ 快進</button>
+        <button id="btn-affection-menu" class="hud-btn">💖 好感度</button>
+        <button id="btn-open-gallery" class="hud-btn">🏆 結局圖鑑</button>
+        <button id="btn-save-menu" class="hud-btn">💾 存檔</button>
+        <button id="btn-back-title" class="hud-btn">🏠 封面</button>
+      </div>
+    </header>
+
+    <!-- Character Stage (Positioned ABOVE the dialogue box, background-removed cutouts) -->
+    <div id="character-stage" class="character-stage"></div>
+
+    <!-- Choice Overlay -->
+    <div id="choice-overlay" class="choice-overlay hidden">
+      <div class="choice-prompt" id="choice-prompt-text"></div>
+      <div id="choice-list" class="choice-list"></div>
+    </div>
+
+    <!-- Dialogue Box (Below character stage) -->
+    <div id="dialogue-box" class="dialogue-box">
+      <div id="speaker-badge" class="speaker-badge hidden"></div>
+      <div id="dialogue-text" class="dialogue-text"></div>
+      <div class="dialogue-next-hint" id="dialogue-next-hint">點擊繼續 ▼</div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. MINI-GAME SCREEN ==================== -->
+  <section id="minigame-screen" class="screen">
+    <div class="minigame-container">
+      <div class="minigame-header">
+        <div class="minigame-top-row">
+          <h2>🏀 籃球鬥牛賽</h2>
+          <div class="volume-control">
+            <button id="btn-bgm-toggle-mini" class="hud-btn icon-btn" title="靜音/開啟聲音">🔊</button>
+            <input type="range" id="bgm-volume-mini" class="volume-slider" min="0" max="100" value="55" aria-label="音量調整" />
+          </div>
+        </div>
+        <p class="minigame-reminder">點擊移動中的籃球以搶奪球權！（5次機會內成功打中 2 次即獲勝）</p>
+        <div class="minigame-status">
+          <span>命中次數：<strong id="minigame-hits">0 / 2</strong></span>
+          <span style="margin-left: 14px;">剩餘機會：</span>
+          <span id="minigame-chances" class="chances-dots">🏀 🏀 🏀 🏀 🏀</span>
+        </div>
+      </div>
+
+      <div id="minigame-arena" class="minigame-arena">
+        <img src="籃球1.png" alt="籃球對決背景" class="minigame-bg-img" draggable="false" />
+        <button
+          id="moving-basketball"
+          class="moving-basketball"
+          type="button"
+          aria-label="點擊籃球搶奪球權"
+        >
+          🏀
+        </button>
+        <div id="minigame-feedback" class="minigame-feedback hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. ENDING SCREEN ==================== -->
+  <section id="ending-screen" class="screen">
+    <div class="ending-container">
+      <div id="ending-type-badge" class="ending-type-badge"></div>
+      <h2 id="ending-title" class="ending-title"></h2>
+
+      <!-- Requirement: 結局只需顯示角色照片及名稱 -->
+      <div id="ending-characters" class="ending-characters"></div>
+
+      <div class="ending-actions">
+        <button id="btn-ending-gallery" class="btn-secondary">🏆 結局圖鑑</button>
+        <button id="btn-ending-load" class="btn-secondary">讀取存檔</button>
+        <button id="btn-ending-restart" class="btn-primary">重新開始</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. SAVE / LOAD MODAL ==================== -->
+  <div id="save-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>💾 存檔與讀檔</h3>
+        <button id="btn-close-modal" class="modal-close">✕</button>
+      </div>
+      <p class="modal-subtitle">每次點擊選項時系統也會自動存檔，方便隨時回溯抉擇。</p>
+      <div id="save-slots-list" class="save-slots-list"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 6. ENDING GALLERY MODAL ==================== -->
+  <div id="gallery-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card gallery-modal-card">
+      <div class="modal-header">
+        <h3>🏆 結局圖鑑</h3>
+        <button id="btn-close-gallery" class="modal-close">✕</button>
+      </div>
+      <p id="gallery-progress-text" class="modal-subtitle"></p>
+      <div id="gallery-grid" class="gallery-grid"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 7. AFFECTION MODAL ==================== -->
+  <div id="affection-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>💖 目前好感度</h3>
+        <button id="btn-close-affection" class="modal-close">✕</button>
+      </div>
+      <div id="affection-list" class="affection-list"></div>
+      <div id="affection-total" class="affection-total"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 8. HISTORY MODAL ==================== -->
+  <div id="history-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card history-modal-card">
+      <div class="modal-header">
+        <h3>📜 歷史對話紀錄</h3>
+        <button id="btn-close-history" class="modal-close">✕</button>
+      </div>
+      <div id="history-list" class="history-list"></div>
+    </div>
+  </div>
+
+  <script src="story.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

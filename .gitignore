@@ -1,0 +1,11 @@
+# OS temporary & system files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+*.log
+~$*
+
+# Original large MP4 video files (compressed audio-only files are in audio/)
+音樂/*.mp4
