@@ -73,6 +73,8 @@ const historyModalEl = document.getElementById("history-modal");
 const historyListEl = document.getElementById("history-list");
 const btnAutoPlay = document.getElementById("btn-autoplay-toggle");
 const btnFastForward = document.getElementById("btn-fastforward-toggle");
+const btnFullscreenTitle = document.getElementById("btn-fullscreen-title");
+const btnFullscreenGame = document.getElementById("btn-fullscreen-game");
 
 let playbackTimer = null;
 
@@ -232,6 +234,37 @@ function setVolumePercent(pct) {
     state.bgmMuted = false;
   }
   syncVolumeUI();
+}
+
+function toggleFullscreen() {
+  const doc = document;
+  const docEl = doc.documentElement;
+  const isFull = Boolean(doc.fullscreenElement || doc.webkitFullscreenElement);
+
+  if (!isFull) {
+    const req = docEl.requestFullscreen || docEl.webkitRequestFullscreen;
+    if (req) {
+      Promise.resolve(req.call(docEl))
+        .then(() => {
+          if (screen.orientation && typeof screen.orientation.lock === "function") {
+            screen.orientation.lock("landscape").catch(() => {});
+          }
+        })
+        .catch(() => {});
+    }
+  } else {
+    const exit = doc.exitFullscreen || doc.webkitExitFullscreen;
+    if (exit) {
+      Promise.resolve(exit.call(doc)).catch(() => {});
+    }
+  }
+}
+
+function updateFullscreenButtons() {
+  const isFull = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+  const label = isFull ? "🗗 退出全螢幕" : "⛶ 全螢幕";
+  if (btnFullscreenTitle) btnFullscreenTitle.textContent = label;
+  if (btnFullscreenGame) btnFullscreenGame.textContent = label;
 }
 
 function toggleBgm() {
@@ -822,6 +855,10 @@ document.getElementById("btn-affection-menu").addEventListener("click", openAffe
 document.getElementById("btn-history-menu").addEventListener("click", openHistoryModal);
 btnAutoPlay.addEventListener("click", toggleAutoPlay);
 btnFastForward.addEventListener("click", toggleFastForward);
+if (btnFullscreenTitle) btnFullscreenTitle.addEventListener("click", toggleFullscreen);
+if (btnFullscreenGame) btnFullscreenGame.addEventListener("click", toggleFullscreen);
+document.addEventListener("fullscreenchange", updateFullscreenButtons);
+document.addEventListener("webkitfullscreenchange", updateFullscreenButtons);
 
 document.getElementById("btn-ending-load").addEventListener("click", openSaveModal);
 document.getElementById("btn-ending-restart").addEventListener("click", () => {

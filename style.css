@@ -1135,3 +1135,133 @@ body {
     top: 52px;
   }
 }
+
+/* Mobile Landscape Fullscreen Layout */
+@media (max-height: 560px) and (orientation: landscape) {
+  :root {
+    --dialogue-height: 122px;
+  }
+
+  .title-top-bar {
+    top: 8px;
+    right: max(12px, env(safe-area-inset-right));
+  }
+
+  #title-screen {
+    padding: 46px max(16px, env(safe-area-inset-right)) 12px max(16px, env(safe-area-inset-left));
+  }
+
+  .title-container {
+    padding: 14px 18px;
+    max-width: 720px;
+  }
+
+  .game-title {
+    font-size: 1.55rem;
+    margin-bottom: 10px;
+  }
+
+  .cover-characters {
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .cover-char-card {
+    width: 62px;
+  }
+
+  .cover-avatar {
+    width: 52px;
+    height: 52px;
+  }
+
+  .name-setup-box {
+    padding: 8px 12px;
+    margin-bottom: 12px;
+  }
+
+  .game-hud {
+    padding: 6px max(12px, env(safe-area-inset-right)) 6px max(12px, env(safe-area-inset-left));
+  }
+
+  .scene-tag {
+    font-size: 0.74rem;
+    padding: 4px 10px;
+  }
+
+  .hud-btn {
+    font-size: 0.74rem;
+    padding: 4px 8px;
+  }
+
+  .volume-slider {
+    width: 48px;
+  }
+
+  .character-stage {
+    top: 40px;
+    bottom: calc(var(--dialogue-height) - 8px);
+    padding: 0 max(16px, env(safe-area-inset-left));
+  }
+
+  .dialogue-box {
+    margin: 0 max(14px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+    padding: 20px 18px 10px;
+    border-radius: 18px;
+  }
+
+  .speaker-badge {
+    top: -14px;
+    left: 18px;
+    font-size: 0.84rem;
+    padding: 3px 14px;
+  }
+
+  .dialogue-text {
+    font-size: 0.96rem;
+    line-height: 1.5;
+  }
+
+  .choice-overlay {
+    padding: 10px 24px;
+    justify-content: flex-start;
+  }
+
+  .choice-prompt {
+    font-size: 0.98rem;
+    margin-bottom: 8px;
+  }
+
+  .choice-list {
+    gap: 8px;
+    max-width: 640px;
+  }
+
+  .choice-btn {
+    padding: 10px 16px;
+    font-size: 0.92rem;
+    border-radius: 12px;
+  }
+
+  .minigame-container {
+    padding: 10px 16px;
+    max-height: 94dvh;
+  }
+
+  .minigame-arena {
+    max-width: 240px;
+  }
+
+  .ending-container {
+    padding: 14px 18px;
+  }
+
+  .ending-photo {
+    width: 190px;
+    max-height: 150px;
+  }
+
+  .ending-photo img {
+    max-height: 150px;
+  }
+}
